@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Não deixa passar: perdíveis do GTA 6</title>
-<meta name="claude:search" content="Guia de fã, sem spoiler, das coisas perdíveis do GTA 6. Você escolhe em que capítulo está e vê o que ainda dá pra pegar, o que já pegou e o que passou, com os detalhes escondidos até tocar. Visual noturno em rosa, laranja e verde-água, estilo checklist de colecionáveis.">
+<meta name="claude:search" content="Guia de fã, sem spoiler, das coisas perdíveis do GTA 6. Você escolhe em que capítulo está e vê o que ainda dá pra pegar, o que já pegou e o que passou, com um botão pra ligar ou desligar os spoilers. Visual noturno em rosa, laranja e verde-água, estilo checklist de colecionáveis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ h1{font-size:clamp(34px,6vw,54px);color:#fff;max-width:14ch}
 .chap span{font-weight:700;margin-right:4px}
 button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.chap button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.chap button[aria-pressed=true],#modo button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
 .prog{flex:1 1 280px}
 .bar{height:14px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun));width:0;transition:width .3s}
@@ -49,6 +49,8 @@ h2{font-size:26px;margin-bottom:4px}
 .spoil{font-size:14px;color:var(--mut)}
 .spoil summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:32px;display:flex;align-items:center}
 .spoil p{margin:4px 0 0}
+.hint{margin:0;font-size:14px;color:var(--mut)}
+.item.sp h3::after{content:""}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--teal)}
 .locked{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:20px;color:var(--mut)}
@@ -64,13 +66,14 @@ footer a{color:var(--teal)}
   <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#170b2e" d="M0 120V70l40-8 10-40 6 40 60 6 20-50 8 52 90-4 30-30 10 30 120 6 14-60 8 58 140-10 40-20 30 24 100 4 12-46 6 46 150-6 30-28 20 30 90 4 14-38 8 40 74 4v24z"/></svg>
   <div class="wrap">
     <h1>Não deixa passar</h1>
-    <p class="lead">O que dá pra perder no GTA 6, capítulo por capítulo, sem estragar a história. Escolhe onde você está e os detalhes só aparecem quando você toca.</p>
+    <p class="lead">O que dá pra perder no GTA 6, capítulo por capítulo, sem estragar a história. Escolhe onde você está. No modo sem spoiler você só vê o que é e uma pista do lugar, nunca o que acontece na história.</p>
   </div>
 </header>
 
 <div class="panel">
   <div class="wrap row">
     <div class="chap" id="chap"><span>Estou no capítulo</span></div>
+    <div class="chap" id="modo"><span>Mostrar</span><button data-m="0">Sem spoiler</button><button data-m="1">Com spoiler</button></div>
     <div class="prog">
       <div class="bar"><i id="fill"></i></div>
       <div class="nums" id="nums"></div>
@@ -95,39 +98,39 @@ footer a{color:var(--teal)}
 <script>
 {
 const ITENS=[
-{id:"c1-recados",cap:1,tipo:"Missão",t:"Fazer todos os recados da volta pra casa",d:"Os cinco recados de Coming Home.",f:"Quando você recebe a Lucia em casa."},
-{id:"c1-casa",cap:1,tipo:"Dinheiro",t:"Guardar o dinheiro antes de mudar de casa",d:"Deposite US$5.000 na Family Savings antes. A casa original do Jason, o carro dele e o dinheiro guardado lá ficam pra trás.",f:"Ao começar Tourist Trap."},
-{id:"c1-pesca",cap:1,tipo:"Dinheiro",t:"Dinheiro escondido num trailer de acampamento",d:"No trailer do acampamento Kingfishers, durante Gone Fishing.",f:"Ao embarcar no hidroavião."},
-{id:"c1-oculos-lucia",cap:1,tipo:"Item",t:"Óculos de sol num iate",d:"Com o casal no deck do meio do iate, em Day Release.",f:"No fim do capítulo 1."},
-{id:"c1-38",cap:1,tipo:"Arma",t:"Revólver no porta-malas de um carro",d:"O H&L .38 do Donnie, no porta-malas do carro dele.",f:"No fim do capítulo 1."},
-{id:"c1-oculos-donnie",cap:1,tipo:"Item",t:"Óculos de sol num trailer",d:"Os óculos do Donnie, dentro do trailer.",f:"No fim do capítulo 1."},
-{id:"c1-rum",cap:1,tipo:"Missão",t:"Missão curta de buscar uma bebida",d:"Get Shirley's Rum.",f:"No fim do capítulo 1."},
-{id:"c1-scooter",cap:1,tipo:"Missão",t:"Missão secundária com uma scooter",d:"Steal the Scooter.",f:"No fim do capítulo 1."},
-{id:"c1-clockout",cap:1,tipo:"Missão",t:"Buscar alguém no trabalho",d:"Clock Out: o Jason busca a Lucia no trabalho.",f:"No fim do capítulo 1."},
-{id:"c2-victor",cap:2,tipo:"Colecionável",t:"Carta colecionável numa cozinha",d:"Carta do Victor Maravilla, na geladeira da cozinha do motel.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
-{id:"c2-vicki",cap:2,tipo:"Colecionável",t:"Carta colecionável num banheiro",d:"Carta da Vicki, do lado do vaso no banheiro do escritório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
-{id:"c2-bryson",cap:2,tipo:"Colecionável",t:"Carta colecionável numa lavanderia",d:"Carta do Bryson Powers, na máquina de lavar.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
-{id:"c2-revista1",cap:2,tipo:"Colecionável",t:"Revista numa recepção",d:"Help Me Help You Help Me, na recepção.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
-{id:"c2-revista2",cap:2,tipo:"Colecionável",t:"Revista num balcão",d:"Wizard Wang, no balcão do refeitório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
-{id:"c2-colar",cap:2,tipo:"Item",t:"Recuperar um colar deixado como garantia",d:"Pague a conta pendente do motel jogando com a Lucia.",f:"Quando Checking Out termina a estadia."},
-{id:"c2-carro",cap:2,tipo:"Veículo",t:"Garantir seu carro antes de ir embora",d:"Registre o veículo com o Moses.",f:"Em Checking Out."},
-{id:"c3-pistola92",cap:3,tipo:"Arma",t:"Pistola numa sala de fotos",d:"A pistola 1992 do Monty, na sala de fotos de The Missing Link.",f:"Se sair de The Missing Link sem voltar lá."},
-{id:"c3-kalinga",cap:3,tipo:"Arma",t:"Pistola e dinheiro num treino opcional",d:"A Kalinga .50 do Gil e US$1.500, fazendo o treino opcional de abrir cofre em Safe Word.",f:"Se pular o treino em Safe Word."},
-{id:"c3-bolsa",cap:3,tipo:"Dinheiro",t:"Bolsa vermelha com dinheiro",d:"A bolsa do Boobie, com US$3.500, na primeira sala de Bricked Up.",f:"Ao terminar Bricked Up."},
-{id:"c3-corrida",cap:3,tipo:"Atividade",t:"Corrida com tempo limitado",d:"A corrida do Yago.",f:"Quando a ampulheta da atividade acaba."},
-{id:"c3-halifax",cap:3,tipo:"Atividade",t:"Trabalho paralelo com um contato",d:"Dubious Provenance, falando com o Halifax.",f:"No fim do capítulo 3."},
-{id:"c3-growler",cap:3,tipo:"Veículo",t:"Carro escondido numa garagem com senha",d:"O Growler da Vanessa. Senha do laptop: Muffins, Queen, 15. Código 92665 na garagem La Perle.",f:"No fim do capítulo 3."},
-{id:"c4-baddriver",cap:4,tipo:"Missão",t:"Missão de uma contato envolvendo um motorista",d:"Bad Driver!, da Andrea, com o Felipe.",f:"Ao começar Power Play."},
-{id:"c4-shayna",cap:4,tipo:"Missão",t:"Buscar uma amiga, com prazo",d:"Pick Up Shayna, que aparece jogando com a Lucia.",f:"Quando a janela de tempo fecha."},
-{id:"c4-lmg",cap:4,tipo:"Arma",t:"Metralhadora pesada durante um assalto",d:"A LMG-6 do Francisco.",f:"Ao entrar na van de fuga em VCIA Takedown."},
-{id:"c4-kz59",cap:4,tipo:"Arma",t:"Fuzil numa sala de hangar",d:"O KZ-59 do Pete, na sala dos fundos do hangar em The Last Mile: Passing the Torch.",f:"Não está confirmado que some.",incerto:1},
-{id:"c5-abe",cap:5,tipo:"Dinheiro",t:"Pagar uma taxa grande antes da reta final",d:"Pague os US$150.000 do Abe pelo BuckMe.",f:"Antes de Protective Custody."},
-{id:"c5-poupanca",cap:5,tipo:"Dinheiro",t:"Guardar o resto do dinheiro",d:"Passe o que sobrar pra Family Savings.",f:"Antes de Protective Custody."},
-{id:"c5-final",cap:5,tipo:"Final",t:"Conferir o que muda o final",d:"O relacionamento e os Criminal Profiles afetam o final.",f:"Antes de Protective Custody."}
+{id:"c1-recados",n:"Missões secundárias do começo",h:"São cinco, todas no início do capítulo.",cap:1,tipo:"Missão",t:"Fazer todos os recados da volta pra casa",d:"Os cinco recados de Coming Home.",f:"Quando você recebe a Lucia em casa."},
+{id:"c1-casa",n:"Depósito de US$5.000 no banco",h:"Faça logo no começo do jogo.",cap:1,tipo:"Dinheiro",t:"Guardar o dinheiro antes de mudar de casa",d:"Deposite US$5.000 na Family Savings antes. A casa original do Jason, o carro dele e o dinheiro guardado lá ficam pra trás.",f:"Ao começar Tourist Trap."},
+{id:"c1-pesca",n:"Dinheiro escondido",h:"Fica num trailer.",cap:1,tipo:"Dinheiro",t:"Dinheiro escondido num trailer de acampamento",d:"No trailer do acampamento Kingfishers, durante Gone Fishing.",f:"Ao embarcar no hidroavião."},
+{id:"c1-oculos-lucia",n:"Óculos de sol",h:"Ficam num barco.",cap:1,tipo:"Item",t:"Óculos de sol num iate",d:"Com o casal no deck do meio do iate, em Day Release.",f:"No fim do capítulo 1."},
+{id:"c1-38",n:"Revólver .38",h:"Fica num porta-malas.",cap:1,tipo:"Arma",t:"Revólver no porta-malas de um carro",d:"O H&L .38 do Donnie, no porta-malas do carro dele.",f:"No fim do capítulo 1."},
+{id:"c1-oculos-donnie",n:"Óculos de sol",h:"Ficam num trailer.",cap:1,tipo:"Item",t:"Óculos de sol num trailer",d:"Os óculos do Donnie, dentro do trailer.",f:"No fim do capítulo 1."},
+{id:"c1-rum",n:"Missão secundária curta",h:"Aparece no começo do capítulo.",cap:1,tipo:"Missão",t:"Missão curta de buscar uma bebida",d:"Get Shirley's Rum.",f:"No fim do capítulo 1."},
+{id:"c1-scooter",n:"Missão secundária",h:"Envolve uma scooter.",cap:1,tipo:"Missão",t:"Missão secundária com uma scooter",d:"Steal the Scooter.",f:"No fim do capítulo 1."},
+{id:"c1-clockout",n:"Missão secundária",h:"É uma carona.",cap:1,tipo:"Missão",t:"Buscar alguém no trabalho",d:"Clock Out: o Jason busca a Lucia no trabalho.",f:"No fim do capítulo 1."},
+{id:"c2-victor",n:"Carta colecionável",h:"Fica numa geladeira.",cap:2,tipo:"Colecionável",t:"Carta colecionável numa cozinha",d:"Carta do Victor Maravilla, na geladeira da cozinha do motel.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-vicki",n:"Carta colecionável",h:"Fica num banheiro.",cap:2,tipo:"Colecionável",t:"Carta colecionável num banheiro",d:"Carta da Vicki, do lado do vaso no banheiro do escritório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-bryson",n:"Carta colecionável",h:"Fica numa lavanderia.",cap:2,tipo:"Colecionável",t:"Carta colecionável numa lavanderia",d:"Carta do Bryson Powers, na máquina de lavar.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-revista1",n:"Revista",h:"Fica numa recepção.",cap:2,tipo:"Colecionável",t:"Revista numa recepção",d:"Help Me Help You Help Me, na recepção.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-revista2",n:"Revista",h:"Fica num balcão de refeitório.",cap:2,tipo:"Colecionável",t:"Revista num balcão",d:"Wizard Wang, no balcão do refeitório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-colar",n:"Colar",h:"Pague uma conta pendente.",cap:2,tipo:"Item",t:"Recuperar um colar deixado como garantia",d:"Pague a conta pendente do motel jogando com a Lucia.",f:"Quando Checking Out termina a estadia."},
+{id:"c2-carro",n:"Seu carro",h:"Registre o carro antes de seguir a história.",cap:2,tipo:"Veículo",t:"Garantir seu carro antes de ir embora",d:"Registre o veículo com o Moses.",f:"Em Checking Out."},
+{id:"c3-pistola92",n:"Pistola 1992",h:"Fica numa sala de fotos.",cap:3,tipo:"Arma",t:"Pistola numa sala de fotos",d:"A pistola 1992 do Monty, na sala de fotos de The Missing Link.",f:"Se sair de The Missing Link sem voltar lá."},
+{id:"c3-kalinga",n:"Pistola .50 e US$1.500",h:"Não pule um treino opcional.",cap:3,tipo:"Arma",t:"Pistola e dinheiro num treino opcional",d:"A Kalinga .50 do Gil e US$1.500, fazendo o treino opcional de abrir cofre em Safe Word.",f:"Se pular o treino em Safe Word."},
+{id:"c3-bolsa",n:"Bolsa com US$3.500",h:"Fica na primeira sala de uma missão.",cap:3,tipo:"Dinheiro",t:"Bolsa vermelha com dinheiro",d:"A bolsa do Boobie, com US$3.500, na primeira sala de Bricked Up.",f:"Ao terminar Bricked Up."},
+{id:"c3-corrida",n:"Corrida de rua",h:"Tem tempo limitado.",cap:3,tipo:"Atividade",t:"Corrida com tempo limitado",d:"A corrida do Yago.",f:"Quando a ampulheta da atividade acaba."},
+{id:"c3-halifax",n:"Trabalho paralelo",h:"Vem de um contato.",cap:3,tipo:"Atividade",t:"Trabalho paralelo com um contato",d:"Dubious Provenance, falando com o Halifax.",f:"No fim do capítulo 3."},
+{id:"c3-growler",n:"Carro esportivo escondido",h:"Numa garagem com senha.",cap:3,tipo:"Veículo",t:"Carro escondido numa garagem com senha",d:"O Growler da Vanessa. Senha do laptop: Muffins, Queen, 15. Código 92665 na garagem La Perle.",f:"No fim do capítulo 3."},
+{id:"c4-baddriver",n:"Missão secundária",h:"Pedida por uma contato.",cap:4,tipo:"Missão",t:"Missão de uma contato envolvendo um motorista",d:"Bad Driver!, da Andrea, com o Felipe.",f:"Ao começar Power Play."},
+{id:"c4-shayna",n:"Missão com prazo",h:"Aparece jogando com a Lucia.",cap:4,tipo:"Missão",t:"Buscar uma amiga, com prazo",d:"Pick Up Shayna, que aparece jogando com a Lucia.",f:"Quando a janela de tempo fecha."},
+{id:"c4-lmg",n:"Metralhadora LMG-6",h:"Pegue durante uma missão, antes da fuga.",cap:4,tipo:"Arma",t:"Metralhadora pesada durante um assalto",d:"A LMG-6 do Francisco.",f:"Ao entrar na van de fuga em VCIA Takedown."},
+{id:"c4-kz59",n:"Fuzil KZ-59",h:"Fica num hangar.",cap:4,tipo:"Arma",t:"Fuzil numa sala de hangar",d:"O KZ-59 do Pete, na sala dos fundos do hangar em The Last Mile: Passing the Torch.",f:"Não está confirmado que some.",incerto:1},
+{id:"c5-abe",n:"Pagamento de US$150.000",h:"Tenha o dinheiro guardado.",cap:5,tipo:"Dinheiro",t:"Pagar uma taxa grande antes da reta final",d:"Pague os US$150.000 do Abe pelo BuckMe.",f:"Antes de Protective Custody."},
+{id:"c5-poupanca",n:"Guardar o dinheiro no banco",h:"Antes da última parte da história.",cap:5,tipo:"Dinheiro",t:"Guardar o resto do dinheiro",d:"Passe o que sobrar pra Family Savings.",f:"Antes de Protective Custody."},
+{id:"c5-final",n:"Revisar suas escolhas",h:"Antes da última parte da história.",cap:5,tipo:"Final",t:"Conferir o que muda o final",d:"O relacionamento e os Criminal Profiles afetam o final.",f:"Antes de Protective Custody."}
 ];
 const TIPOS=["Todos",...new Set(ITENS.map(i=>i.tipo))];
 const K="ndp-gta6-v1";
-let st={cap:1,got:{},tipo:"Todos"};
+let st={cap:1,got:{},tipo:"Todos",sp:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -139,14 +142,15 @@ function chips(){
 function card(i,estado){
   return `<article class="item ${estado}">
    <div class="top"><span class="tag">${i.tipo}</span><span class="tag c">Cap. ${i.cap}</span>${i.incerto?'<span class="tag warn">Não confirmado</span>':''}${estado==="lost"?'<span class="tag warn">Passou</span>':''}</div>
-   <h3>${i.t}</h3>
-   <details class="spoil"><summary>Ver onde e quando fecha</summary><p>${i.d}</p><p><b>Fecha:</b> ${i.f}</p></details>
+   <h3>${st.sp?i.t:i.n}</h3>
+   ${st.sp?`<p class="hint">${i.d}</p><p class="hint"><b>Fecha:</b> ${i.f}</p>`:`<p class="hint">${i.h}</p>`}
    <label class="chk"><input type="checkbox" data-id="${i.id}" ${st.got[i.id]?"checked":""}> Peguei</label>
   </article>`;
 }
 function draw(){
   document.querySelectorAll("#chap button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===st.cap));
   document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.tipo));
+  document.querySelectorAll("#modo button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===st.sp));
   const f=i=>st.tipo==="Todos"||i.tipo===st.tipo;
   const now=ITENS.filter(i=>i.cap===st.cap);
   const past=ITENS.filter(i=>i.cap<st.cap);
@@ -165,7 +169,8 @@ function draw(){
 }
 chips();
 document.addEventListener("click",e=>{
-  const c=e.target.closest("#chap button"),t=e.target.closest("#filters button");
+  const c=e.target.closest("#chap button"),t=e.target.closest("#filters button"),m=e.target.closest("#modo button");
+  if(m){st.sp=+m.dataset.m;save();draw()}
   if(c){st.cap=+c.dataset.c;save();draw()}
   if(t){st.tipo=t.dataset.t;save();draw()}
 });
@@ -173,7 +178,7 @@ document.addEventListener("change",e=>{
   const id=e.target.dataset?.id; if(!id)return;
   st.got[id]=e.target.checked; if(!e.target.checked)delete st.got[id]; save(); draw();
 });
-addEventListener("claude:export",e=>e.detail.setRows("#now",ITENS.map(i=>({Capítulo:i.cap,Tipo:i.tipo,Item:i.t,Detalhe:i.d,Fecha:i.f,Peguei:st.got[i.id]?"sim":"não"}))));
+addEventListener("claude:export",e=>e.detail.setRows("#now",ITENS.map(i=>({Capítulo:i.cap,Tipo:i.tipo,Item:st.sp?i.t:i.n,Pista:st.sp?i.d:i.h,Fecha:st.sp?i.f:"",Peguei:st.got[i.id]?"sim":"não"}))));
 draw();
 }
 </script>
