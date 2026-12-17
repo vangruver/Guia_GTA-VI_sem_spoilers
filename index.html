@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Não deixa passar: perdíveis do GTA 6</title>
+<meta name="claude:search" content="Guia de fã, sem spoiler, das coisas perdíveis do GTA 6. Você escolhe em que capítulo está e vê o que ainda dá pra pegar, o que já pegou e o que passou, com os detalhes escondidos até tocar. Visual noturno em rosa, laranja e verde-água, estilo checklist de colecionáveis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#170b2e;--bg2:#22113f;--card:#2a1650;--ink:#fff4fb;--mut:#c9b6dd;--pink:#ff4f9a;--teal:#2ad4c8;--sun:#ffb347;--line:#3d2468}
+:root[data-theme=light]{color-scheme:light;--bg:#fff3ea;--bg2:#ffe4d4;--card:#fff;--ink:#22113f;--mut:#5b4776;--pink:#d6246f;--teal:#0f8f87;--sun:#c96a00;--line:#f1cdb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(180deg,#ff8a3d 0%,#ff4f9a 45%,#5b1d8f 80%,var(--bg) 100%);padding:40px 0 28px;position:relative;overflow:hidden}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:120px;opacity:.55}
+header .wrap{position:relative}
+h1{font-size:clamp(34px,6vw,54px);color:#fff;max-width:14ch}
+.lead{color:#fff;max-width:56ch;margin:12px 0 0;font-size:17px}
+.panel{background:var(--bg2);border-bottom:1px solid var(--line);padding:18px 0}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.chap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chap span{font-weight:700;margin-right:4px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chap button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.prog{flex:1 1 280px}
+.bar{height:14px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun));width:0;transition:width .3s}
+.nums{display:flex;gap:18px;margin-top:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.nums b{color:var(--ink);font-size:20px;margin-right:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.filters button{min-height:36px;padding:0 12px;font-size:14px}
+.filters button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
+section{margin:28px 0}
+h2{font-size:26px;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.item.got{opacity:.6}
+.item.lost{border-style:dashed}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.tag{padding:2px 8px;border-radius:99px;background:var(--bg2);color:var(--mut);font-weight:600}
+.tag.c{color:var(--sun)}
+.tag.warn{color:var(--pink)}
+.item h3{margin:0;font-size:17px;line-height:1.3}
+.spoil{font-size:14px;color:var(--mut)}
+.spoil summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:32px;display:flex;align-items:center}
+.spoil p{margin:4px 0 0}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--teal)}
+.locked{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:20px;color:var(--mut)}
+.locked .big{font-size:40px;color:var(--sun)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
+footer a{color:var(--teal)}
+.empty{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#170b2e" d="M0 120V70l40-8 10-40 6 40 60 6 20-50 8 52 90-4 30-30 10 30 120 6 14-60 8 58 140-10 40-20 30 24 100 4 12-46 6 46 150-6 30-28 20 30 90 4 14-38 8 40 74 4v24z"/></svg>
+  <div class="wrap">
+    <h1>Não deixa passar</h1>
+    <p class="lead">O que dá pra perder no GTA 6, capítulo por capítulo, sem estragar a história. Escolhe onde você está e os detalhes só aparecem quando você toca.</p>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="wrap row">
+    <div class="chap" id="chap"><span>Estou no capítulo</span></div>
+    <div class="prog">
+      <div class="bar"><i id="fill"></i></div>
+      <div class="nums" id="nums"></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+  <section id="now"></section>
+  <section id="past"></section>
+  <section id="future"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lista inicial montada a partir do guia de pontos sem volta do <a href="https://gameriv.com/gta-6-all-points-of-no-return/">GameRiv</a>, ainda não conferida no jogo. Segundo o <a href="https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist">GTABase</a>, nada disso impede os 100%, mas algumas armas, carros e dinheiro somem de vez.</p>
+    <p>Seu progresso fica salvo só neste navegador. Guia de fã, sem ligação com a Rockstar.</p>
+  </div>
+</footer>
+
+<script>
+{
+const ITENS=[
+{id:"c1-recados",cap:1,tipo:"Missão",t:"Fazer todos os recados da volta pra casa",d:"Os cinco recados de Coming Home.",f:"Quando você recebe a Lucia em casa."},
+{id:"c1-casa",cap:1,tipo:"Dinheiro",t:"Guardar o dinheiro antes de mudar de casa",d:"Deposite US$5.000 na Family Savings antes. A casa original do Jason, o carro dele e o dinheiro guardado lá ficam pra trás.",f:"Ao começar Tourist Trap."},
+{id:"c1-pesca",cap:1,tipo:"Dinheiro",t:"Dinheiro escondido num trailer de acampamento",d:"No trailer do acampamento Kingfishers, durante Gone Fishing.",f:"Ao embarcar no hidroavião."},
+{id:"c1-oculos-lucia",cap:1,tipo:"Item",t:"Óculos de sol num iate",d:"Com o casal no deck do meio do iate, em Day Release.",f:"No fim do capítulo 1."},
+{id:"c1-38",cap:1,tipo:"Arma",t:"Revólver no porta-malas de um carro",d:"O H&L .38 do Donnie, no porta-malas do carro dele.",f:"No fim do capítulo 1."},
+{id:"c1-oculos-donnie",cap:1,tipo:"Item",t:"Óculos de sol num trailer",d:"Os óculos do Donnie, dentro do trailer.",f:"No fim do capítulo 1."},
+{id:"c1-rum",cap:1,tipo:"Missão",t:"Missão curta de buscar uma bebida",d:"Get Shirley's Rum.",f:"No fim do capítulo 1."},
+{id:"c1-scooter",cap:1,tipo:"Missão",t:"Missão secundária com uma scooter",d:"Steal the Scooter.",f:"No fim do capítulo 1."},
+{id:"c1-clockout",cap:1,tipo:"Missão",t:"Buscar alguém no trabalho",d:"Clock Out: o Jason busca a Lucia no trabalho.",f:"No fim do capítulo 1."},
+{id:"c2-victor",cap:2,tipo:"Colecionável",t:"Carta colecionável numa cozinha",d:"Carta do Victor Maravilla, na geladeira da cozinha do motel.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-vicki",cap:2,tipo:"Colecionável",t:"Carta colecionável num banheiro",d:"Carta da Vicki, do lado do vaso no banheiro do escritório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-bryson",cap:2,tipo:"Colecionável",t:"Carta colecionável numa lavanderia",d:"Carta do Bryson Powers, na máquina de lavar.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-revista1",cap:2,tipo:"Colecionável",t:"Revista numa recepção",d:"Help Me Help You Help Me, na recepção.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-revista2",cap:2,tipo:"Colecionável",t:"Revista num balcão",d:"Wizard Wang, no balcão do refeitório.",f:"Quando você mexe na porta do banheiro do quarto do motel."},
+{id:"c2-colar",cap:2,tipo:"Item",t:"Recuperar um colar deixado como garantia",d:"Pague a conta pendente do motel jogando com a Lucia.",f:"Quando Checking Out termina a estadia."},
+{id:"c2-carro",cap:2,tipo:"Veículo",t:"Garantir seu carro antes de ir embora",d:"Registre o veículo com o Moses.",f:"Em Checking Out."},
+{id:"c3-pistola92",cap:3,tipo:"Arma",t:"Pistola numa sala de fotos",d:"A pistola 1992 do Monty, na sala de fotos de The Missing Link.",f:"Se sair de The Missing Link sem voltar lá."},
+{id:"c3-kalinga",cap:3,tipo:"Arma",t:"Pistola e dinheiro num treino opcional",d:"A Kalinga .50 do Gil e US$1.500, fazendo o treino opcional de abrir cofre em Safe Word.",f:"Se pular o treino em Safe Word."},
+{id:"c3-bolsa",cap:3,tipo:"Dinheiro",t:"Bolsa vermelha com dinheiro",d:"A bolsa do Boobie, com US$3.500, na primeira sala de Bricked Up.",f:"Ao terminar Bricked Up."},
+{id:"c3-corrida",cap:3,tipo:"Atividade",t:"Corrida com tempo limitado",d:"A corrida do Yago.",f:"Quando a ampulheta da atividade acaba."},
+{id:"c3-halifax",cap:3,tipo:"Atividade",t:"Trabalho paralelo com um contato",d:"Dubious Provenance, falando com o Halifax.",f:"No fim do capítulo 3."},
+{id:"c3-growler",cap:3,tipo:"Veículo",t:"Carro escondido numa garagem com senha",d:"O Growler da Vanessa. Senha do laptop: Muffins, Queen, 15. Código 92665 na garagem La Perle.",f:"No fim do capítulo 3."},
+{id:"c4-baddriver",cap:4,tipo:"Missão",t:"Missão de uma contato envolvendo um motorista",d:"Bad Driver!, da Andrea, com o Felipe.",f:"Ao começar Power Play."},
+{id:"c4-shayna",cap:4,tipo:"Missão",t:"Buscar uma amiga, com prazo",d:"Pick Up Shayna, que aparece jogando com a Lucia.",f:"Quando a janela de tempo fecha."},
+{id:"c4-lmg",cap:4,tipo:"Arma",t:"Metralhadora pesada durante um assalto",d:"A LMG-6 do Francisco.",f:"Ao entrar na van de fuga em VCIA Takedown."},
+{id:"c4-kz59",cap:4,tipo:"Arma",t:"Fuzil numa sala de hangar",d:"O KZ-59 do Pete, na sala dos fundos do hangar em The Last Mile: Passing the Torch.",f:"Não está confirmado que some.",incerto:1},
+{id:"c5-abe",cap:5,tipo:"Dinheiro",t:"Pagar uma taxa grande antes da reta final",d:"Pague os US$150.000 do Abe pelo BuckMe.",f:"Antes de Protective Custody."},
+{id:"c5-poupanca",cap:5,tipo:"Dinheiro",t:"Guardar o resto do dinheiro",d:"Passe o que sobrar pra Family Savings.",f:"Antes de Protective Custody."},
+{id:"c5-final",cap:5,tipo:"Final",t:"Conferir o que muda o final",d:"O relacionamento e os Criminal Profiles afetam o final.",f:"Antes de Protective Custody."}
+];
+const TIPOS=["Todos",...new Set(ITENS.map(i=>i.tipo))];
+const K="ndp-gta6-v1";
+let st={cap:1,got:{},tipo:"Todos"};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+
+function chips(){
+  $("#chap").insertAdjacentHTML("beforeend",[1,2,3,4,5].map(n=>`<button data-c="${n}">${n}</button>`).join("")+`<button data-c="6">Zerei</button>`);
+  $("#filters").innerHTML=TIPOS.map(t=>`<button data-t="${t}">${t}</button>`).join("");
+}
+function card(i,estado){
+  return `<article class="item ${estado}">
+   <div class="top"><span class="tag">${i.tipo}</span><span class="tag c">Cap. ${i.cap}</span>${i.incerto?'<span class="tag warn">Não confirmado</span>':''}${estado==="lost"?'<span class="tag warn">Passou</span>':''}</div>
+   <h3>${i.t}</h3>
+   <details class="spoil"><summary>Ver onde e quando fecha</summary><p>${i.d}</p><p><b>Fecha:</b> ${i.f}</p></details>
+   <label class="chk"><input type="checkbox" data-id="${i.id}" ${st.got[i.id]?"checked":""}> Peguei</label>
+  </article>`;
+}
+function draw(){
+  document.querySelectorAll("#chap button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===st.cap));
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.tipo));
+  const f=i=>st.tipo==="Todos"||i.tipo===st.tipo;
+  const now=ITENS.filter(i=>i.cap===st.cap);
+  const past=ITENS.filter(i=>i.cap<st.cap);
+  const fut=ITENS.filter(i=>i.cap>st.cap);
+  const vis=[...past,...now];
+  const got=vis.filter(i=>st.got[i.id]).length;
+  const lost=past.filter(i=>!st.got[i.id]).length;
+  const open=now.filter(i=>!st.got[i.id]).length;
+  $("#fill").style.width=(vis.length?got/vis.length*100:0)+"%";
+  $("#nums").innerHTML=`<span><b>${open}</b>dá pra pegar agora</span><span><b>${got}</b>pegou</span><span><b>${lost}</b>passou</span>`;
+  const nf=now.filter(f),pf=past.filter(f);
+  $("#now").innerHTML=st.cap>5?`<h2>Você zerou</h2><p class="sub">Tudo que era perdível ficou pra trás. Abaixo está o que você pegou e o que passou.</p>`:
+    `<h2>Pega antes de sair do capítulo ${st.cap}</h2><p class="sub">${open?`Faltam ${open} aqui.`:"Você pegou tudo deste capítulo."}</p><div class="grid">${nf.map(i=>card(i,st.got[i.id]?"got":"")).join("")||'<p class="empty">Nada desse tipo neste capítulo.</p>'}</div>`;
+  $("#past").innerHTML=past.length?`<h2>Capítulos anteriores</h2><p class="sub">Se marcou errado, dá pra corrigir aqui.</p><div class="grid">${pf.map(i=>card(i,st.got[i.id]?"got":"lost")).join("")||'<p class="empty">Nada desse tipo.</p>'}</div>`:"";
+  $("#future").innerHTML=fut.length?`<h2>Mais pra frente</h2><div class="locked"><span class="big">${fut.length}</span> coisas perdíveis nos próximos capítulos. Elas ficam escondidas até você chegar lá, pra não estragar nada.</div>`:"";
+}
+chips();
+document.addEventListener("click",e=>{
+  const c=e.target.closest("#chap button"),t=e.target.closest("#filters button");
+  if(c){st.cap=+c.dataset.c;save();draw()}
+  if(t){st.tipo=t.dataset.t;save();draw()}
+});
+document.addEventListener("change",e=>{
+  const id=e.target.dataset?.id; if(!id)return;
+  st.got[id]=e.target.checked; if(!e.target.checked)delete st.got[id]; save(); draw();
+});
+addEventListener("claude:export",e=>e.detail.setRows("#now",ITENS.map(i=>({Capítulo:i.cap,Tipo:i.tipo,Item:i.t,Detalhe:i.d,Fecha:i.f,Peguei:st.got[i.id]?"sim":"não"}))));
+draw();
+}
+</script>
+</body>
+</html>
