@@ -69,7 +69,14 @@ footer a{color:var(--teal)}
 .acts a:hover,.acts button:hover{border-color:var(--teal)}
 .tag.onde{color:var(--teal)}
 .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);height:min(72vh,640px)}
-.frame iframe{width:100%;height:100%;border:0;display:block}
+.mk{width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 0 0 2px #0006;cursor:pointer}
+.mk.got{background:#7d7a85}.mk.lost{background:transparent;border-style:dashed}.mk.alvo{background:var(--teal);width:24px;height:24px}
+.maplibregl-popup-content{background:#22113f;color:#fff4fb;font:14px/1.45 Inter,sans-serif;border-radius:12px}
+.maplibregl-popup-content ol{margin:6px 0 0;padding-left:18px}
+.maplibregl-popup-tip{border-top-color:#22113f!important;border-bottom-color:#22113f!important}
+.maplibregl-ctrl-attrib a{color:#0f8f87}
+.edbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.edbox select{width:100%;min-height:44px;font:inherit;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin:8px 0}
 #mapa .sub a{color:var(--teal)}
 #mapa .filters button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
 .fora{margin-top:12px}
@@ -100,7 +107,15 @@ footer a{color:var(--teal)}
 
 <main class="wrap">
   <div class="tabs" id="vista"><button data-v="0">Lista</button><button data-v="1">Mapa</button></div>
-  <section id="mapa" hidden></section>
+  <section id="mapa" hidden>
+    <h2>Mapa</h2>
+    <p class="sub">Mapa do <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap, feito por Jean Ropke</a> e usado aqui com a permissão dele. Os pontos rosa são as coisas que ainda dá pra pegar. Toque num ponto pra ver como pegar.</p>
+    <div class="frame" id="mp"></div>
+    <p class="nota" id="semPos"></p>
+    <div class="acts" style="margin-top:8px"><button id="modoEd">Marcar pontos no mapa</button></div>
+    <div id="editor"></div>
+    <div id="mapaLista"></div>
+  </section>
   <div class="filters" id="filters"></div>
   <section id="now"></section>
   <section id="past"></section>
@@ -110,7 +125,7 @@ footer a{color:var(--teal)}
 <footer>
   <div class="wrap">
     <p>Lista inicial montada a partir do guia de pontos sem volta do <a href="https://gameriv.com/gta-6-all-points-of-no-return/">GameRiv</a>, ainda não conferida no jogo, e completada com os guias da Beebom, Of Zen and Computing e FinalBoss. Segundo o <a href="https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist">GTABase</a>, nada disso impede os 100%, mas algumas armas, carros e dinheiro somem de vez.</p>
-    <p>O botão "Abrir no mapa interativo" leva ao <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a>, mapa de fã feito pelo jeanropke. Ele aparece na aba Mapa com os créditos do autor. A arte do mapa é da Rockstar Games.</p>
+    <p>O mapa é do <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a>, de Jean Ropke, usado com a permissão dele. A arte do mapa é da Rockstar Games. O mapa usa <a href="https://maplibre.org">MapLibre</a> e PMTiles, ambos de código aberto (licença BSD).</p>
     <p>Seu progresso fica salvo só neste navegador. Guia de fã, sem ligação com a Rockstar.</p>
   </div>
 </footer>
@@ -236,18 +251,79 @@ function card(i,estado){
    <h3>${st.sp?i.t:i.n}</h3>
    ${st.sp?`<p class="hint">${i.d}</p><p class="hint"><b>Fecha:</b> ${i.f}</p>`:`<p class="hint">${i.h}</p>`}
    ${passos?`<details class="como"><summary>Como pegar</summary><ol>${passos.map(p=>`<li>${p}</li>`).join("")}</ol></details>`:""}
-   <div class="acts">${i.r!=="x"?`<button data-reg="${i.r}">Ver no mapa</button>`:""}${i.q?`<a href="${MAPA}" target="_blank" rel="noopener" data-q="${esc(i.q)}">Abrir no mapa e procurar "${esc(i.q)}"</a>`:`<a href="${MAPA}" target="_blank" rel="noopener">Abrir no mapa interativo</a>`}</div>
+   <div class="acts">${(pos[i.id]||i.r!=="x")?`<button data-ver="${i.id}">Ver no mapa</button>`:""}${i.q?`<a href="${MAPA}" target="_blank" rel="noopener" data-q="${esc(i.q)}">Abrir no mapa e procurar "${esc(i.q)}"</a>`:`<a href="${MAPA}" target="_blank" rel="noopener">Abrir no mapa interativo</a>`}</div>
    <label class="chk"><input type="checkbox" data-id="${i.id}" ${st.got[i.id]?"checked":""}> Peguei</label>
   </article>`;
 }
-function mapa(vis){
+const POS={};
+const PK="ndp-gta6-pos";
+let pos={...POS};try{Object.assign(pos,JSON.parse(localStorage.getItem(PK)||"{}"))}catch(e){}
+const savePos=()=>{try{localStorage.setItem(PK,JSON.stringify(pos))}catch(e){}};
+const TILES="https://map-tiles.b-cdn.net/assets/gtavi/day_v4.pmtiles";
+let mp=null,mks=[],edit=false,alvo="",carregando=false,pendFly=null;
+function addJS(src){return new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+async function abrirMapa(){
+  if(mp||carregando)return; carregando=true;
+  const box=$("#mp");
+  try{
+    const l=document.createElement("link");l.rel="stylesheet";l.href="lib/maplibre-gl.css";document.head.appendChild(l);
+    await addJS("lib/maplibre-gl.js");await addJS("lib/pmtiles.js");
+    let url=TILES;
+    try{const r=await fetch(MAPA+"data/tile-versions.json");const j=await r.json();url=j.versions[j.latest].day||url}catch(e){}
+    const proto=new pmtiles.Protocol();maplibregl.addProtocol("pmtiles",proto.tile);
+    const pm=new pmtiles.PMTiles(url);proto.add(pm);
+    const h=await pm.getHeader();
+    if(h.tileType===1)throw new Error("vetorial");
+    mp=new maplibregl.Map({container:box,attributionControl:false,
+      style:{version:8,sources:{gta:{type:"raster",url:"pmtiles://"+url,tileSize:256}},layers:[{id:"bg",type:"background",paint:{"background-color":"#0b2a3a"}},{id:"gta",type:"raster",source:"gta"}]},
+      center:[h.centerLon,h.centerLat],zoom:Math.max(h.minZoom,(h.centerZoom||h.minZoom)),minZoom:h.minZoom,maxZoom:h.maxZoom+2,
+      maxBounds:[[h.minLon-(h.maxLon-h.minLon)*.3,h.minLat-(h.maxLat-h.minLat)*.3],[h.maxLon+(h.maxLon-h.minLon)*.3,h.maxLat+(h.maxLat-h.minLat)*.3]]});
+    mp.addControl(new maplibregl.NavigationControl({showCompass:false}));
+    mp.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Mapa: <a href="'+MAPA+'" target="_blank" rel="noopener">GTAVIMap, por Jean Ropke</a>, usado com permissão'}));
+    mp.on("load",()=>{mp.fitBounds([[h.minLon,h.minLat],[h.maxLon,h.maxLat]],{padding:10,duration:0});pinos();if(pendFly){voar(pendFly);pendFly=null}});
+    mp.on("click",e=>{if(!edit||!alvo)return;pos[alvo]=[+e.lngLat.lng.toFixed(5),+e.lngLat.lat.toFixed(5)];savePos();
+      const prox=ITENS.find(i=>!pos[i.id]);alvo=prox?prox.id:alvo;painel();pinos()});
+    mp.on("error",e=>{if(e&&e.sourceId==="gta")falhou()});
+  }catch(e){falhou()}
+  carregando=false;
+}
+function falhou(){$("#mp").innerHTML=`<p class="empty" style="padding:20px">O mapa não carregou aqui. Abra o <a href="${MAPA}" target="_blank" rel="noopener">GTAVIMap em outra aba</a>.</p>`;mp=null}
+function nomeDe(i){return st.sp?i.t:i.n}
+function pinos(){
+  const n0=ITENS.filter(i=>i.cap<=st.cap&&!pos[i.id]).length;
+  $("#semPos").textContent=n0?`${n0} ${n0===1?"item ainda não tem":"itens ainda não têm"} ponto no mapa. Eles aparecem na lista por região, mais abaixo.`:"";
+  if(!mp||!window.maplibregl)return;
+  mks.forEach(m=>m.remove());mks=[];
+  const vis=ITENS.filter(i=>edit||i.cap<=st.cap).filter(i=>pos[i.id]);
+  vis.forEach(i=>{
+    const est=st.got[i.id]?"got":(i.cap<st.cap?"lost":"");
+    const el=document.createElement("div");el.className="mk "+est+(edit&&alvo===i.id?" alvo":"");el.title=nomeDe(i);
+    const passos=(st.sp&&i.c1)?i.c1:i.c0||[];
+    const pop=new maplibregl.Popup({offset:14,maxWidth:"300px"}).setHTML(`<b>${esc(nomeDe(i))}</b><br><small>Cap. ${i.cap} · ${esc(i.tipo)}${est==="got"?" · Peguei":est==="lost"?" · Passou":""}</small>${passos.length?`<ol>${passos.map(p=>`<li>${p}</li>`).join("")}</ol>`:""}`);
+    mks.push(new maplibregl.Marker({element:el}).setLngLat(pos[i.id]).setPopup(pop).addTo(mp));
+  });
+}
+function voar(id){
+  if(!mp){pendFly=id;return}
+  if(!pos[id])return;
+  mp.flyTo({center:pos[id],zoom:Math.max(mp.getZoom(),mp.getMaxZoom()-3)});
+  const k=ITENS.filter(i=>edit||i.cap<=st.cap).filter(i=>pos[i.id]).findIndex(i=>i.id===id);
+  if(k>=0&&mks[k])setTimeout(()=>mks[k].togglePopup(),600);
+}
+function painel(){
+  const box=$("#editor");
+  if(!edit){box.innerHTML="";return}
+  const opts=ITENS.map(i=>`<option value="${i.id}" ${alvo===i.id?"selected":""}>${pos[i.id]?"✓ ":""}Cap. ${i.cap}: ${esc(nomeDe(i))}${i.onde?" ("+esc(i.onde)+")":i.q?" ("+esc(i.q)+")":""}</option>`).join("");
+  const feitos=Object.keys(pos).length;
+  box.innerHTML=`<div class="edbox"><p><b>Marcando pontos</b> (${feitos} de ${ITENS.length}). Escolha o item e clique no lugar dele no mapa. Depois, toque em Copiar e me mande o texto.</p>
+   <select id="alvo">${opts}</select>
+   <div class="acts"><button id="tirar">Tirar ponto deste item</button><button id="copiar">Copiar pontos</button></div><p class="nota" id="copiado"></p></div>`;
+}
+function mapaLista(vis){
   const pend=r=>vis.filter(i=>i.r===r&&i.cap===st.cap&&!st.got[i.id]).length;
   const regs=Object.entries(REG).map(([k,r])=>`<button data-reg="${k}" aria-pressed="${st.reg===k}">${r.n}: ${pend(k)}</button>`).join("");
   const sel=st.reg?vis.filter(i=>i.r===st.reg):[];
-  return `<h2>Mapa</h2><p class="sub">Mapa interativo do <a href="${MAPA}" target="_blank" rel="noopener">GTAVIMap</a>, feito pelo jeanropke e mostrado aqui com os créditos dele. Cada item tem um botão que abre o mapa e copia o nome do lugar: é só colar na busca do mapa.</p>
-  <div class="frame"><iframe src="${MAPA}" title="Mapa interativo de Leonida, do GTAVIMap" loading="lazy" allow="fullscreen"></iframe></div>
-  <p class="nota">Mapa: <a href="${MAPA}" target="_blank" rel="noopener">GTAVIMap, por jeanropke</a>. Se ele não carregar aqui, <a href="${MAPA}" target="_blank" rel="noopener">abra em outra aba</a>.</p>
-  <h2 style="font-size:22px;margin-top:20px">Itens por região</h2><p class="sub">O número é o que ainda dá pra pegar no seu capítulo.</p>
+  $("#mapaLista").innerHTML=`<h2 style="font-size:22px;margin-top:20px">Itens por região</h2><p class="sub">O número é o que ainda dá pra pegar no seu capítulo.</p>
   <div class="filters">${regs}</div>
   ${st.reg?`<div class="grid">${sel.map(i=>card(i,st.got[i.id]?"got":(i.cap<st.cap?"lost":""))).join("")||'<p class="empty">Nada aqui até o seu capítulo.</p>'}</div>`:'<p class="empty">Escolha uma região pra ver os itens dela.</p>'}`;
 }
@@ -270,7 +346,7 @@ function draw(){
   const lista=st.v===0;
   $("#mapa").hidden=lista; $("#filters").hidden=!lista;
   ["#now","#past","#future"].forEach(s=>$(s).hidden=!lista);
-  if(!lista){$("#mapa").innerHTML=mapa(vis.filter(f));return;}
+  if(!lista){abrirMapa();if(mp)setTimeout(()=>mp.resize(),0);$("#modoEd").hidden=!/[?&]editar/.test(location.search);mapaLista(vis.filter(f));pinos();painel();return;}
   $("#now").innerHTML=st.cap>5?`<h2>Você zerou</h2><p class="sub">Tudo que era perdível ficou pra trás. Abaixo está o que você pegou e o que passou.</p>`:
     `<h2>Pega antes de sair do capítulo ${st.cap}</h2><p class="sub">${open?`Faltam ${open} aqui.`:"Você pegou tudo deste capítulo."}</p><div class="grid">${nf.map(i=>card(i,st.got[i.id]?"got":"")).join("")||'<p class="empty">Nada desse tipo neste capítulo.</p>'}</div>`;
   $("#past").innerHTML=past.length?`<h2>Capítulos anteriores</h2><p class="sub">Se marcou errado, dá pra corrigir aqui.</p><div class="grid">${pf.map(i=>card(i,st.got[i.id]?"got":"lost")).join("")||'<p class="empty">Nada desse tipo.</p>'}</div>`:"";
@@ -280,7 +356,12 @@ chips();
 document.addEventListener("click",e=>{
   const c=e.target.closest("#chap button"),t=e.target.closest("#filters button"),m=e.target.closest("#modo button"),v=e.target.closest("#vista button"),g=e.target.closest("[data-reg]");
   if(v){st.v=+v.dataset.v;save();draw()}
-  if(g){const fromCard=!g.closest("#mapa");st.reg=g.dataset.reg;st.v=1;save();draw();if(fromCard)$("#mapa").scrollIntoView({block:"start"})}
+  if(g){st.reg=g.dataset.reg;st.v=1;save();draw()}
+  const vr=e.target.closest("[data-ver]");
+  if(vr){const it=ITENS.find(i=>i.id===vr.dataset.ver);st.v=1;if(it.r!=="x")st.reg=it.r;save();draw();$("#mapa").scrollIntoView({block:"start"});voar(it.id)}
+  if(e.target.closest("#modoEd")){edit=!edit;e.target.closest("#modoEd").textContent=edit?"Parar de marcar":"Marcar pontos no mapa";if(edit&&!alvo){const p=ITENS.find(i=>!pos[i.id]);alvo=(p||ITENS[0]).id}painel();pinos()}
+  if(e.target.closest("#tirar")){delete pos[alvo];savePos();painel();pinos()}
+  if(e.target.closest("#copiar")){const t=JSON.stringify(pos);try{navigator.clipboard.writeText(t);$("#copiado").textContent="Copiado. Cola na conversa comigo."}catch(_){$("#copiado").textContent=t}}
   if(m){st.sp=+m.dataset.m;save();draw()}
   if(c){st.cap=+c.dataset.c;save();draw()}
   if(t){st.tipo=t.dataset.t;save();draw()}
@@ -290,6 +371,7 @@ document.addEventListener("click",e=>{
   try{navigator.clipboard&&navigator.clipboard.writeText(a.dataset.q)}catch(_){}
 });
 document.addEventListener("change",e=>{
+  if(e.target.id==="alvo"){alvo=e.target.value;pinos();if(pos[alvo])voar(alvo);return}
   const id=e.target.dataset?.id; if(!id)return;
   st.got[id]=e.target.checked; if(!e.target.checked)delete st.got[id]; save(); draw();
 });
