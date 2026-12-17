@@ -68,18 +68,10 @@ footer a{color:var(--teal)}
 .acts a,.acts button{font-size:13px;min-height:36px;padding:0 10px;display:inline-flex;align-items:center;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none}
 .acts a:hover,.acts button:hover{border-color:var(--teal)}
 .tag.onde{color:var(--teal)}
-.mapa{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:20px;align-items:start;margin-top:16px}
-@media (max-width:760px){.mapa{grid-template-columns:1fr}}
-.mapa svg{width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
-.mapa .land{fill:var(--card);stroke:var(--line);stroke-width:2}
-.mapa .agua{fill:var(--mut);font-size:12px;font-style:italic;opacity:.6}
-.pin{cursor:pointer}
-.pin circle{fill:var(--pink);stroke:#fff;stroke-width:2}
-.pin.vazio circle{fill:var(--line)}
-.pin.sel circle{fill:var(--teal);stroke-width:3}
-.pin text.num{fill:#fff;font:700 14px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
-.pin text.lbl{fill:var(--ink);font:600 13px Inter,sans-serif;text-anchor:middle}
-.pin:focus-visible circle{stroke:var(--teal);stroke-width:4}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);height:min(72vh,640px)}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+#mapa .sub a{color:var(--teal)}
+#mapa .filters button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
 .fora{margin-top:12px}
 .nota{font-size:13px;color:var(--mut);margin:8px 0 0}
 .nota a{color:var(--teal)}
@@ -118,7 +110,7 @@ footer a{color:var(--teal)}
 <footer>
   <div class="wrap">
     <p>Lista inicial montada a partir do guia de pontos sem volta do <a href="https://gameriv.com/gta-6-all-points-of-no-return/">GameRiv</a>, ainda não conferida no jogo, e completada com os guias da Beebom, Of Zen and Computing e FinalBoss. Segundo o <a href="https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist">GTABase</a>, nada disso impede os 100%, mas algumas armas, carros e dinheiro somem de vez.</p>
-    <p>O botão "Abrir no mapa interativo" leva ao <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a>, mapa de fã feito pelo jeanropke. O mapa daqui é um desenho nosso, só pra se orientar por região.</p>
+    <p>O botão "Abrir no mapa interativo" leva ao <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a>, mapa de fã feito pelo jeanropke. Ele aparece na aba Mapa com os créditos do autor. A arte do mapa é da Rockstar Games.</p>
     <p>Seu progresso fica salvo só neste navegador. Guia de fã, sem ligação com a Rockstar.</p>
   </div>
 </footer>
@@ -250,25 +242,14 @@ function card(i,estado){
 }
 function mapa(vis){
   const pend=r=>vis.filter(i=>i.r===r&&i.cap===st.cap&&!st.got[i.id]).length;
-  const pins=Object.entries(REG).filter(([k])=>k!=="x").map(([k,r])=>{
-    const n=pend(k);
-    return `<g class="pin ${n?"":"vazio"} ${st.reg===k?"sel":""}" data-reg="${k}" role="button" tabindex="0" aria-label="${r.n}: ${n} pra pegar"><circle cx="${r.x}" cy="${r.y}" r="17"/><text class="num" x="${r.x}" y="${r.y}">${n}</text><text class="lbl" x="${r.x}" y="${r.y+34}">${r.n}</text></g>`;
-  }).join("");
-  const nx=pend("x");
+  const regs=Object.entries(REG).map(([k,r])=>`<button data-reg="${k}" aria-pressed="${st.reg===k}">${r.n}: ${pend(k)}</button>`).join("");
   const sel=st.reg?vis.filter(i=>i.r===st.reg):[];
-  return `<h2>Mapa</h2><p class="sub">Desenho nosso, por região, com o número de coisas que ainda dá pra pegar no seu capítulo. Toque numa região pra ver os itens dela.</p>
-  <div class="mapa"><div>
-   <svg viewBox="0 0 420 540" role="img" aria-label="Mapa de Leonida por região">
-    <text class="agua" x="20" y="300">Golfo</text><text class="agua" x="360" y="150">Oceano</text>
-    <path class="land" d="M60 30 L330 22 L342 120 L360 200 L372 280 L366 360 L330 400 L292 410 L250 398 L214 386 L170 360 L140 318 L120 270 L64 262 L40 200 L52 120 Z"/>
-    <path class="land" d="M300 440 l30 -8 l8 10 l-30 10 z M250 462 l26 -6 l6 10 l-26 8 z M200 478 l26 -4 l4 10 l-26 6 z M150 490 l26 -2 l2 10 l-26 4 z"/>
-    ${pins}
-   </svg>
-   <p class="nota">Posições aproximadas, só pra se orientar. O lugar exato está no <a href="${MAPA}" target="_blank" rel="noopener">mapa interativo do GTAVIMap</a>.</p>
-   <div class="fora"><button data-reg="x" aria-pressed="${st.reg==="x"}">Dentro de missão ou sem lugar fixo: ${nx}</button></div>
-  </div>
-  <div>${st.reg?`<h2 style="font-size:22px">${REG[st.reg].n}</h2><div class="grid">${sel.map(i=>card(i,st.got[i.id]?"got":(i.cap<st.cap?"lost":""))).join("")||'<p class="empty">Nada aqui até o seu capítulo.</p>'}</div>`:'<p class="empty">Escolha uma região no mapa.</p>'}</div>
-  </div>`;
+  return `<h2>Mapa</h2><p class="sub">Mapa interativo do <a href="${MAPA}" target="_blank" rel="noopener">GTAVIMap</a>, feito pelo jeanropke e mostrado aqui com os créditos dele. Arraste e dê zoom pra achar o lugar de cada item.</p>
+  <div class="frame"><iframe src="${MAPA}" title="Mapa interativo de Leonida, do GTAVIMap" loading="lazy" allow="fullscreen"></iframe></div>
+  <p class="nota">Mapa: <a href="${MAPA}" target="_blank" rel="noopener">GTAVIMap, por jeanropke</a>. Se ele não carregar aqui, <a href="${MAPA}" target="_blank" rel="noopener">abra em outra aba</a>.</p>
+  <h2 style="font-size:22px;margin-top:20px">Itens por região</h2><p class="sub">O número é o que ainda dá pra pegar no seu capítulo.</p>
+  <div class="filters">${regs}</div>
+  ${st.reg?`<div class="grid">${sel.map(i=>card(i,st.got[i.id]?"got":(i.cap<st.cap?"lost":""))).join("")||'<p class="empty">Nada aqui até o seu capítulo.</p>'}</div>`:'<p class="empty">Escolha uma região pra ver os itens dela.</p>'}`;
 }
 function draw(){
   document.querySelectorAll("#chap button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===st.cap));
@@ -299,14 +280,10 @@ chips();
 document.addEventListener("click",e=>{
   const c=e.target.closest("#chap button"),t=e.target.closest("#filters button"),m=e.target.closest("#modo button"),v=e.target.closest("#vista button"),g=e.target.closest("[data-reg]");
   if(v){st.v=+v.dataset.v;save();draw()}
-  if(g){st.reg=g.dataset.reg;st.v=1;save();draw();$("#mapa").scrollIntoView({block:"start"})}
+  if(g){const fromCard=!g.closest("#mapa");st.reg=g.dataset.reg;st.v=1;save();draw();if(fromCard)$("#mapa").scrollIntoView({block:"start"})}
   if(m){st.sp=+m.dataset.m;save();draw()}
   if(c){st.cap=+c.dataset.c;save();draw()}
   if(t){st.tipo=t.dataset.t;save();draw()}
-});
-document.addEventListener("keydown",e=>{
-  const g=e.target.closest&&e.target.closest(".pin");
-  if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}
 });
 document.addEventListener("change",e=>{
   const id=e.target.dataset?.id; if(!id)return;
